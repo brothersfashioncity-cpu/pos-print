@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BrothersFC Gift Hub - হোম ও কুপন পোর্টাল</title>
+  <title>BrothersFC Gift Hub -কুপন পোর্টাল</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
   <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -159,7 +159,7 @@
         <p class="text-xs text-slate-300">নিচের লাইভ লিস্ট থেকে দেখুন কার কোন কুপনে কী উপহার চলছে। আপনার কুপন ভাঙ্গাতে উপরে <strong>"কুপন ভাঙ্গান"</strong> বাটনে ক্লিক করুন।</p>
         
         <button onclick="switchView('portal')" class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
-          <i class="fa-solid fa-ticket"></i> আমার কুপন ভাঙ্গাতে এখানে যান
+          <i class="fa-solid fa-ticket"></i> আপনার কুপন ভাঙ্গাতে এখানে যান
         </button>
       </div>
 
@@ -200,11 +200,11 @@
           <div class="space-y-4">
             <div>
               <label class="block text-xs font-semibold text-emerald-300 mb-1">
-                কুপন / মেমো নম্বর (বড় হাতের অক্ষরে) <span class="text-rose-400">*</span>
+                কুপন নম্বর (বড় হাতের অক্ষরে) <span class="text-rose-400">*</span>
               </label>
               <div class="relative">
                 <span class="absolute left-4 top-1/2 -translate-y-1/2 text-amber-400 font-bold text-lg">#</span>
-                <input type="text" id="cust-coupon-input" placeholder="BFC2026-11340" class="w-full text-center text-lg tracking-wider font-bold bg-slate-950 border border-emerald-800/70 focus:border-amber-400 rounded-2xl py-3 px-8 text-amber-300 outline-none transition uppercase" />
+                <input type="text" id="cust-coupon-input" placeholder="ABC-0000" class="w-full text-center text-lg tracking-wider font-bold bg-slate-950 border border-emerald-800/70 focus:border-amber-400 rounded-2xl py-3 px-8 text-amber-300 outline-none transition uppercase" />
               </div>
             </div>
 
@@ -216,7 +216,7 @@
                 <span class="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-400 text-sm">
                   <i class="fa-solid fa-phone"></i>
                 </span>
-                <input type="tel" id="cust-phone-input" maxlength="11" placeholder="017XXXXXXXX" class="w-full bg-slate-950 border border-emerald-800/70 focus:border-amber-400 rounded-2xl py-3 pl-10 pr-4 text-sm font-bold text-white outline-none transition" />
+                <input type="tel" id="cust-phone-input" maxlength="11" placeholder="01XXXXXXXXX" class="w-full bg-slate-950 border border-emerald-800/70 focus:border-amber-400 rounded-2xl py-3 pl-10 pr-4 text-sm font-bold text-white outline-none transition" />
               </div>
             </div>
 
@@ -226,7 +226,7 @@
               </label>
               <div class="relative">
                 <span class="absolute left-4 top-1/2 -translate-y-1/2 text-amber-400 font-bold text-base">৳</span>
-                <input type="number" id="cust-amount-input" min="1" placeholder="যেমন: 1500 বা 2000" class="w-full bg-slate-950 border border-emerald-800/70 focus:border-amber-400 rounded-2xl py-3 pl-10 pr-4 text-sm font-bold text-emerald-300 outline-none transition" />
+                <input type="number" id="cust-amount-input" min="1" placeholder="কত টাকার খরচ করেছেন class="w-full bg-slate-950 border border-emerald-800/70 focus:border-amber-400 rounded-2xl py-3 pl-10 pr-4 text-sm font-bold text-emerald-300 outline-none transition" />
               </div>
             </div>
 
@@ -274,7 +274,7 @@
           </div>
 
           <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800 text-[11px] text-slate-300 leading-relaxed space-y-1">
-            <p>📸 এই পেজটির একটি <strong>স্ক্রিনশট</strong> নিয়ে এবং আপনার <strong>মূল কুপন/মেমো</strong> দেখিয়ে শো-রুম থেকে উপহারটি বুঝে নিন।</p>
+            <p>📸 এই পেজটির একটি <strong>স্ক্রিনশট</strong> নিয়ে এবং আপনার <strong>মেমো</strong> দেখিয়ে শো-রুম থেকে উপহারটি বুঝে নিন।</p>
             <p class="text-rose-400 font-semibold">* যোগাযোগ করুন শো-রুম এ। একবার ভুল করলে তা আর ব্যবহার হবে না।</p>
           </div>
         </div>
@@ -331,7 +331,7 @@
       <!-- ট্যাব ১: লিস্ট -->
       <div id="adm-panel-list" class="space-y-3">
         <div class="flex items-center justify-between">
-          <h3 class="text-xs font-bold text-amber-400">কাস্টমারদের কুপনসমূহের লাইভ তালিকা</h3>
+          <h3 class="text-xs font-bold text-amber-400">লাইভ তালিকা</h3>
           <input type="text" id="search-admin-list" oninput="renderAdminList()" placeholder="কুপন বা ফোন খুঁজুন..." class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1 text-xs text-white outline-none w-40" />
         </div>
         <div id="admin-list-container" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
@@ -371,7 +371,7 @@
         <i class="fa-solid fa-key text-xl"></i>
       </div>
       <h3 class="text-lg font-bold text-white">এডমিন পিন কোড</h3>
-      <p class="text-xs text-slate-400">গোপন পিন দিন (ডিফল্ট: 1234)</p>
+      <p class="text-xs text-slate-400">গোপন পিন দিন</p>
       <input type="password" id="pin-input" placeholder="••••" class="w-full text-center text-xl tracking-widest bg-slate-950 border border-slate-700 rounded-xl py-2 text-white outline-none focus:border-amber-400" />
       <p id="pin-err" class="hidden text-xs text-rose-400">ভুল পিন কোড!</p>
       <div class="flex gap-2">
@@ -411,7 +411,7 @@
     };
 
     const DEFAULT_PRIZES = {
-      tier1: ["চাবির রিং", "স্পেশাল পেন", "পারফিউম মিনি", "সাকুরা মাস্ক", "পকেট মিরর"],
+      tier1: ["চাবির রিং", "স্পেশাল পেন", "পারফিউম মিনি"],
       tier2: ["বডি স্প্রে", "স্টাইলিশ মানিব্যাগ", "সানগ্লাস", "হাতঘড়ি", "স্পেশাল গিফট বক্স"],
       tier3: ["প্রিমিয়াম পারফিউম", "ব্র্যান্ডেড টি-শার্ট", "স্মার্ট ওয়াচ", "লাক্সারি গিফট হ্যাম্পার"]
     };
@@ -610,7 +610,7 @@
       alertBox.classList.add("hidden");
 
       if (!rawCode) {
-        alertBox.innerText = "⚠️ দয়া করে কুপন বা মেমো নম্বরটি লিখুন।";
+        alertBox.innerText = "⚠️ দয়া করে কুপন নম্বরটি লিখুন।";
         alertBox.classList.remove("hidden");
         return;
       }
