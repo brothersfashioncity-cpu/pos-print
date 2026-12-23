@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title id="page-title">BrothersFC Gift Hub - কুপন পোর্টাল</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23022c22'/><path d='M20 70 L14 35 L38 50 L50 25 L62 50 L86 35 L80 70 Z' fill='%23fbbf24'/></svg>" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: radial-gradient(circle at top, #064e3b 0%, #020617 65%);
+      color: #f8fafc;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .marquee-container {
+      width: 100%;
+      overflow: hidden;
+      padding: 9px 0;
+      border-bottom: 1px solid rgba(251, 191, 36, 0.25);
+      position: relative;
+      z-index: 40;
+    }
+    .marquee-content {
+      display: inline-block;
+      white-space: nowrap;
+      font-size: 14px;
+      font-weight: 600;
+      padding-left: 100%;
+      animation: slideLeft 30s linear infinite;
+    }
+    .marquee-content:hover {
+      animation-play-state: paused;
+    }
+    @keyframes slideLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+    @keyframes floatGift {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-10px) scale(1.04); }
+    }
+    .gift-float {
+      animation: floatGift 2.2s ease-in-out infinite;
+    }
+    @keyframes revealCard {
+      0% { opacity: 0; transform: scale(0.75) translateY(25px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .reveal-anim {
+      animation: revealCard 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 25px rgba(251, 191, 36, 0.25), inset 0 0 20px rgba(16, 185, 129, 0.15); }
+      50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.45), inset 0 0 30px rgba(251, 191, 36, 0.2); }
+    }
+    .premium-gift-showcase {
+      background: radial-gradient(circle at center, rgba(251, 191, 36, 0.22) 0%, rgba(6, 78, 59, 0.55) 55%, rgba(2, 6, 23, 0.9) 100%);
+      animation: pulseGlow 3s ease-in-out infinite;
+    }
+    .premium-img-float {
+      animation: floatGift 3s ease-in-out infinite;
+      filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.65));
+    }
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between">
+
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ফেসবুক পেজ ফলো গেট -->
+  <div id="fb-follow-gate" class="fixed inset-0 bg-slate-950/95 backdrop-blur-xl z-50 flex items-center justify-center px-4">
+    <div class="bg-gradient-to-b from-slate-900 to-emerald-950/90 border-2 border-amber-400/50 rounded-3xl p-7 w-full max-w-md text-center shadow-2xl space-y-5 relative overflow-hidden">
+      <div class="absolute -top-16 -left-16 w-40 h-40 bg-blue-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-16 -right-16 w-40 h-40 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-blue-600/20 border border-blue-500/40 flex items-center justify-center text-blue-400 shadow-lg shadow-blue-500/20">
+        <i class="fa-brands fa-facebook text-4xl"></i>
+      </div>
+
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-amber-300 text-xs font-bold mb-2">
+          <i class="fa-solid fa-lock mr-1"></i> ওয়েবসাইট আনলক করুন
+        </span>
+        <h2 class="text-2xl font-bold text-white">প্রথমে আমাদের ফেসবুক পেজ ফলো করুন!</h2>
+        <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
+          <span class="gate-brand-name font-semibold text-amber-300">BrothersFC Gift Hub</span>-এ প্রবেশ করতে এবং আপনার কুপন ভাঙ্গাতে প্রথমে আমাদের অফিসিয়াল ফেসবুক পেজে <strong>Follow / Like</strong> দিয়ে ব্যাক করুন।
+        </p>
+      </div>
+
+      <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-400 font-semibold">ধাপ ১: পেজে যান ও ফলো দিন</span>
+          <span id="step1-badge" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold">বাকি আছে</span>
+        </div>
+        <a id="fb-page-link" href="https://www.facebook.com/bfcbd.shop" target="_blank" rel="noopener noreferrer" onclick="handleFbClick(event)" class="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2">
+          <i class="fa-brands fa-facebook-f text-base"></i> ফেসবুক পেজ ফলো করুন
+        </a>
+      </div>
+
+      <div id="step2-box" class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-3 opacity-60 transition-all duration-300">
+        <div class="flex items-center justify-between text-xs">
+          <span class="text-slate-400 font-semibold">ধাপ ২: ব্যাক করলে অটো ওপেন হবে</span>
+          <span id="step2-timer" class="text-amber-400 font-bold text-[11px]">ফলো করে ব্যাক করুন</span>
+        </div>
+        <div id="auto-unlock-status" class="py-3 px-4 rounded-xl bg-slate-900 border border-emerald-500/30 text-emerald-300 font-extrabold text-sm flex items-center justify-center gap-2">
+          <i class="fa-solid fa-hourglass-half text-amber-400"></i>
+          <span id="countdown-label">পেজে গিয়ে ফলো দিয়ে ফিরে আসুন</span>
+        </div>
+      </div>
+
+      <p class="text-[11px] text-slate-400">
+        * ফলো দিয়ে ওয়েবসাইটে ফিরে আসলে নির্ধারিত সেকেন্ড পর অটোমেটিক পোর্টাল খুলে যাবে।
+      </p>
+    </div>
+  </div>
+
+  <div>
+    <div class="marquee-container" style="background-color: #022c22;">
+      <div id="top-marquee-text" class="marquee-content" style="color: #fde047;">
+        ব্রাদার্স ফ্যাশন সিটি, মাল্টি ব্রান্ড শো-রুম — এখানে পাবেন দেশের নাম্বার ওয়ান সকল ব্রান্ড এর তৈরি পোষাক। ঠিকানাঃ কর্তিমারী বাজার (গ্রামীণ ব্যাংক এর নিচ তলা), রৌমারী। যোগাযোগঃ ০১৭০০-৭৮৭০৯২। ওয়েবসাইটঃ bfcbd.shop। ধন্যবাদ!
+      </div>
+    </div>
+
+    <header class="bg-slate-950/75 backdrop-blur-md border-b border-emerald-800/40 sticky top-0 z-30">
+      <div class="max-w-xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-3 min-w-0">
+          <div id="header-logo-box" class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/20 text-slate-950 overflow-hidden shrink-0">
+            <i id="header-default-icon" class="fa-solid fa-crown text-xl"></i>
+            <img id="header-custom-logo" src="" alt="Company Logo" class="hidden w-full h-full object-contain bg-slate-950/40 p-0.5" />
+          </div>
+          <div class="min-w-0">
+            <h1 id="header-company-name" class="text-lg sm:text-xl font-bold tracking-wide text-transparent bg-clip-text bg-gradient-to-r from-amber-300 to-yellow-500 truncate">
+              BrothersFC Gift Hub
+            </h1>
+            <p id="header-sub-title" class="text-[11px] text-emerald-300/80 font-medium truncate">ব্রাদার্স ফ্যাশন সিটি — লাইভ কুপন ও পোর্টাল</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button id="nav-home-btn" onclick="switchView('home')" class="px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-house"></i> হোম
+          </button>
+          <button id="nav-portal-btn" onclick="switchView('portal')" class="px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-700/50 text-xs font-bold text-emerald-300 flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-gift"></i> কুপন ভাঙ্গান
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- হোম প্যানেল -->
+    <main id="view-home" class="max-w-md mx-auto px-4 py-6 space-y-5">
+      <div class="bg-gradient-to-br from-slate-900/95 via-emerald-950/80 to-slate-900/95 border border-emerald-800/60 rounded-3xl p-6 text-center shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-12 -right-12 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-2">
+          <i class="fa-solid fa-bullhorn"></i> লাইভ গিফট ও কুপন ফিড
+        </span>
+        <h2 class="text-2xl font-bold text-white mb-1">স্বাগতম <span id="welcome-company-name" class="text-amber-300">BrothersFC</span>-তে!</h2>
+        <p class="text-xs text-slate-300">নিচের লাইভ লিস্ট থেকে দেখুন কার কোন কুপনে কী উপহার চলছে। আপনার কুপন ভাঙ্গাতে উপরে <strong>"কুপন ভাঙ্গান"</strong> বাটনে ক্লিক করুন।</p>
+        <button onclick="switchView('portal')" class="mt-4 w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:brightness-110 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-ticket"></i> আপনার কুপন ভাঙ্গাতে এখানে যান
+        </button>
+      </div>
+
+      <div class="bg-slate-900/90 border border-emerald-800/50 rounded-3xl p-5 space-y-3 shadow-xl">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-amber-400 flex items-center gap-2">
+            <i class="fa-solid fa-bolt text-yellow-400 animate-pulse"></i> কুপন ও গিফট তালিকা
+          </h3>
+          <span class="text-[11px] text-emerald-400 font-semibold bg-emerald-950/80 px-2.5 py-1 rounded-full border border-emerald-700/50">
+            <i class="fa-solid fa-circle text-[8px] text-emerald-400 animate-ping mr-1"></i> লাইভ
+          </span>
+        </div>
+        <p class="text-[11px] text-slate-400">শো-রুমের কাস্টমারদের জন্য ইস্যুকৃত সকল লাইভ কুপন ও তাদের উপহার এখানে প্রদর্শিত হচ্ছে (নম্বর গোপন রাখা হয়েছে):</p>
+        <div id="live-coupons-container" class="space-y-2.5 max-h-[380px] overflow-y-auto pr-1"></div>
+      </div>
+    </main>
+
+    <!-- কাস্টমার পোর্টাল প্যানেল -->
+    <main id="view-portal" class="hidden max-w-md mx-auto px-4 py-8">
+      <div class="bg-slate-900/90 backdrop-blur border border-emerald-800/50 rounded-3xl p-6 shadow-2xl relative overflow-hidden">
+        <div class="absolute -top-16 -right-16 w-40 h-40 bg-amber-500/10 rounded-full blur-2xl pointer-events-none"></div>
+
+        <div id="coupon-input-stage">
+          <div class="text-center mb-6">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-400/10 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-2.5">
+              <i class="fa-solid fa-ticket"></i> কুপন গিফট পোর্টাল
+            </span>
+            <h2 class="text-2xl font-bold text-white">আপনার কুপন ও তথ্য দিন</h2>
+            <p class="text-xs text-slate-400 mt-1">১৫০০ টাকা বা তার বেশি কেনাকাটায় নিশ্চিত উপহার জিতুন</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold text-emerald-300 mb-1">কুপন নম্বর (বড় হাতের অক্ষরে) <span class="text-rose-400">*</span></label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-amber-400 font-bold text-lg">#</span>
+                <input type="text" id="cust-coupon-input" placeholder="ABC-0000" class="w-full text-center text-lg tracking-wider font-bold bg-slate-950 border border-emerald-800/70 focus:border-amber-400 rounded-2xl py-3 px-8 text-amber-300 outline-none transition uppercase" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-emerald-300 mb-1">মোবাইল নাম্বার <span class="text-rose-400">*</span></label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-emerald-400 text-sm"><i class="fa-solid fa-phone"></i></span>
+                <input type="tel" id="cust-phone-input" maxlength="11" placeholder="01XXXXXXXXX" class="w-full bg-slate-950 border border-emerald-800/70 focus:border-amber-400 rounded-2xl py-3 pl-10 pr-4 text-sm font-bold text-white outline-none transition" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-emerald-300 mb-1">কেনাকাটার টাকার পরিমাণ (৳) <span class="text-rose-400">*</span></label>
+              <div class="relative">
+                <span class="absolute left-4 top-1/2 -translate-y-1/2 text-amber-400 font-bold text-base">৳</span>
+                <input type="number" id="cust-amount-input" min="1" placeholder="কত টাকার খরচ করেছেন" class="w-full bg-slate-950 border border-emerald-800/70 focus:border-amber-400 rounded-2xl py-3 pl-10 pr-4 text-sm font-bold text-emerald-300 outline-none transition" />
+              </div>
+            </div>
+
+            <button id="verify-btn" onclick="checkCouponPrize()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-500 to-amber-500 hover:brightness-110 text-slate-950 font-extrabold text-base shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2 mt-2">
+              <i class="fa-solid fa-gift"></i> কুপন যাচাই করুন
+            </button>
+          </div>
+
+          <div id="cust-alert" class="hidden mt-4 p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs text-center font-medium leading-relaxed"></div>
+        </div>
+
+        <div id="gift-tap-stage" class="hidden text-center py-6">
+          <p class="text-xs text-emerald-300 font-semibold mb-1">কুপন নম্বর: <span id="stage-coupon-no" class="text-amber-400 font-bold"></span></p>
+          <p class="text-[11px] text-slate-400 mb-4">মোবাইল: <span id="stage-cust-phone" class="text-slate-200"></span> • কেনাকাটা: <span id="stage-cust-amount" class="text-emerald-400 font-bold"></span></p>
+          <div id="box-wrapper">
+            <h3 id="box-title-text" class="text-lg font-bold text-white mb-5">আপনার কুপনে স্পেশাল গিফট রয়েছে!</h3>
+            <div onclick="revealCouponGift()" role="button" tabindex="0" class="cursor-pointer inline-block p-7 rounded-3xl bg-gradient-to-b from-amber-500/20 to-emerald-900/40 border-2 border-amber-400/50 gift-float select-none shadow-xl shadow-amber-500/10 active:scale-95 transition-transform">
+              <i class="fa-solid fa-gift text-7xl text-amber-400 drop-shadow-[0_0_20px_rgba(251,191,36,0.5)]"></i>
+              <div class="mt-4">
+                <span id="box-btn-label" class="px-4 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-extrabold">বক্সটি খুলতে টাচ করুন 👆</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="gift-result-stage" class="hidden text-center reveal-anim">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold mb-2">
+            <i class="fa-solid fa-circle-check"></i> অভিনন্দন, কুপন সফলভাবে ভাঙানো হয়েছে!
+          </div>
+          <p class="text-xs text-slate-300 mt-1">
+            কুপন: <span id="res-coupon-no" class="text-amber-300 font-bold"></span> | মোবাইল: <span id="res-cust-phone" class="text-white font-semibold"></span>
+          </p>
+          <p class="text-xs text-emerald-300 mt-0.5">কেনাকাটার পরিমাণ: <span id="res-cust-amount" class="font-bold"></span></p>
+
+          <div class="my-5 p-5 rounded-3xl premium-gift-showcase border-2 border-amber-400/60 relative overflow-hidden">
+            <span class="inline-block px-3 py-0.5 rounded-full bg-amber-400/20 border border-amber-400/40 text-[10px] text-amber-200 uppercase tracking-widest font-bold mb-3">
+              ✨ আপনার জিতে নেওয়া স্পেশাল উপহার ✨
+            </span>
+
+            <div id="res-prize-img-wrapper" class="hidden relative mx-auto w-44 h-44 mb-3 rounded-2xl bg-gradient-to-b from-slate-900/70 to-slate-950/90 border border-amber-400/40 flex items-center justify-center p-3 shadow-inner overflow-hidden">
+              <img id="res-prize-img" src="" alt="Gift Image" class="max-w-full max-h-full object-contain rounded-xl premium-img-float relative z-10" />
+            </div>
+
+            <div id="res-prize-fallback-icon" class="w-20 h-20 mx-auto mb-3 rounded-2xl bg-amber-400/20 border border-amber-400/50 flex items-center justify-center shadow-lg">
+              <i class="fa-solid fa-trophy text-4xl text-amber-300"></i>
+            </div>
+
+            <h3 id="res-prize-name" class="text-2xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 drop-shadow"></h3>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-slate-950/85 border border-slate-800 text-[11px] text-slate-300 leading-relaxed space-y-1">
+            <p>📸 এই পেজটির একটি <strong>স্ক্রিনশট</strong> নিয়ে এবং আপনার <strong>মেমো</strong> দেখিয়ে শো-রুম থেকে উপহারটি বুঝে নিন।</p>
+            <p class="text-rose-400 font-semibold">* যোগাযোগ করুন শো-রুম এ। একবার ভুল করলে তা আর ব্যবহার হবে না।</p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer class="py-5 text-center border-t border-emerald-900/40 mt-8">
+    <p id="footer-copyright" onclick="secretFooterClick()" class="text-xs text-slate-500 select-none cursor-pointer">
+      ©2026-2027 • BrothersFC Gift Hub (Brother's Fashion City)
+    </p>
+  </footer>
+
+  <!-- গোপন এডমিন প্যানেল -->
+  <div id="admin-modal" class="fixed inset-0 bg-black/90 backdrop-blur-md hidden z-50 flex items-center justify-center px-3 overflow-y-auto">
+    <div class="bg-slate-900 border border-emerald-800/80 rounded-3xl p-5 w-full max-w-2xl space-y-4 shadow-2xl my-6 max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3 sticky top-0 bg-slate-900 z-20">
+        <div>
+          <h2 class="text-base font-bold text-amber-400"><i class="fa-solid fa-user-shield mr-2"></i>গোপন এডমিন কন্ট্রোল প্যানেল</h2>
+          <p class="text-[11px] text-slate-400">লোগো লিংক, Favicon লিংক ও গিফটের ছবির লিংক ম্যানেজমেন্ট</p>
+        </div>
+        <button onclick="closeAdminPanel()" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition">
+          <i class="fa-solid fa-xmark"></i> বন্ধ করুন
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3">
+        <div class="bg-slate-950 border border-emerald-800/40 p-3 rounded-2xl text-center">
+          <p class="text-xs text-slate-400">মোট ভাঙানো কুপন</p>
+          <p id="admin-stat-claimed" class="text-2xl font-bold text-amber-400 mt-0.5">0</p>
+        </div>
+        <div class="bg-slate-950 border border-emerald-800/40 p-3 rounded-2xl text-center">
+          <p class="text-xs text-slate-400">সর্বমোট কেনাকাটা</p>
+          <p id="admin-stat-total" class="text-2xl font-bold text-emerald-400 mt-0.5">৳0</p>
+        </div>
+      </div>
+
+      <div class="flex gap-2 bg-slate-950 p-1.5 rounded-2xl border border-emerald-800/40">
+        <button onclick="switchAdminTab('list')" id="adm-tab-list" class="flex-1 py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950 transition">ভাঙানো কুপন লিস্ট</button>
+        <button onclick="switchAdminTab('prizes')" id="adm-tab-prizes" class="flex-1 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800 transition">কোম্পানি, লোগো ও পুরস্কার</button>
+      </div>
+
+      <div id="adm-panel-list" class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold text-amber-400">লাইভ তালিকা</h3>
+          <input type="text" id="search-admin-list" oninput="renderAdminList()" placeholder="কুপন বা ফোন খুঁজুন..." class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1 text-xs text-white outline-none w-40" />
+        </div>
+        <div id="admin-list-container" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div id="adm-panel-prizes" class="hidden space-y-4">
+        <div class="bg-gradient-to-br from-slate-950 to-emerald-950/50 p-4 rounded-2xl border border-amber-400/35 space-y-3.5">
+          <div>
+            <label class="block text-[11px] font-semibold text-emerald-300 mb-1">কোম্পানির নাম:</label>
+            <input type="text" id="edit-company-name" placeholder="যেমন: BrothersFC Gift Hub" class="w-full bg-slate-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3 py-2 text-xs font-bold text-white outline-none" />
+          </div>
+
+          <!-- লোগো ও Favicon URL সিস্টেম -->
+          <div class="bg-slate-900/90 border border-slate-800 p-3 rounded-xl space-y-3">
+            <div class="flex items-center gap-3">
+              <div id="admin-logo-preview-box" class="w-14 h-14 rounded-2xl bg-slate-950 border border-amber-400/40 flex items-center justify-center overflow-hidden shrink-0">
+                <img id="admin-logo-preview-img" src="" alt="Logo Preview" class="hidden w-full h-full object-contain p-1" />
+                <i id="admin-logo-placeholder-icon" class="fa-solid fa-crown text-xl text-amber-400"></i>
+              </div>
+              <div class="flex-1 space-y-1.5 min-w-0">
+                <label class="block text-[11px] font-bold text-amber-300">কোম্পানির লোগো / প্রোফাইল ছবির লিংক (URL):</label>
+                <input type="url" id="edit-company-logo-url" oninput="previewAdminLogoUrl()" placeholder="https://i.ibb.co/.../logo.png" class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" />
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3 pt-2 border-t border-slate-800/80">
+              <div class="w-10 h-10 rounded-xl bg-slate-950 border border-emerald-500/40 flex items-center justify-center overflow-hidden shrink-0">
+                <img id="admin-favicon-preview-img" src="" alt="Favicon" class="hidden w-6 h-6 object-contain" />
+                <i id="admin-favicon-placeholder-icon" class="fa-solid fa-globe text-sm text-emerald-400"></i>
+              </div>
+              <div class="flex-1 space-y-1 min-w-0">
+                <label class="block text-[11px] font-bold text-emerald-300">Favicon আইকন লিংক (ঐচ্ছিক — খালি রাখলে লোগোই বসবে):</label>
+                <input type="url" id="edit-favicon-url" oninput="previewAdminFaviconUrl()" placeholder="https://i.ibb.co/.../favicon.png" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none" />
+              </div>
+            </div>
+            <p class="text-[10px] text-slate-400">* imgbb.com, postimages.org বা GitHub-এ ছবি আপলোড করে Direct Link এখানে পেস্ট করলে ডেটাবেস মাত্র কয়েক বাইট নেবে।</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div class="sm:col-span-2">
+              <label class="block text-[11px] font-bold text-blue-400 mb-1">ফেসবুক পেজ লিংক (URL):</label>
+              <input type="url" id="edit-fb-url" placeholder="https://www.facebook.com/bfcbd.shop" class="w-full bg-slate-900 border border-slate-700 focus:border-blue-400 rounded-xl p-2 text-xs text-white outline-none" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-amber-300 mb-1">ব্যাকের পর খুলবে (সেকেন্ড):</label>
+              <input type="number" id="edit-unlock-seconds" min="1" max="120" value="5" class="w-full bg-slate-900 border border-amber-400/50 focus:border-amber-400 rounded-xl p-2 text-xs font-extrabold text-amber-300 text-center outline-none" />
+            </div>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <div class="flex items-center justify-between bg-slate-950/90 border border-amber-400/30 rounded-2xl p-3">
+            <div>
+              <p class="text-xs font-bold text-amber-300">টাকার অংকে গিফট স্ল্যাব (Custom Slabs)</p>
+              <p class="text-[10px] text-slate-400">গিফটের নাম ও ছবির ডাইরেক্ট লিংক (URL) দিন</p>
+            </div>
+            <button type="button" onclick="addPrizeSlab()" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-[11px] font-extrabold transition shrink-0">
+              <i class="fa-solid fa-plus mr-1"></i> নতুন টাকার রেঞ্জ
+            </button>
+          </div>
+          <div id="prize-slabs-container" class="space-y-3"></div>
+        </div>
+
+        <button id="save-settings-btn" onclick="saveAdminPrizes()" class="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 hover:brightness-110 text-white font-extrabold text-xs shadow-lg transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-cloud-arrow-up"></i> সব লিংক ও সেটিংস ক্লাউডে সেভ করুন
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- পিন প্রম্পট মডাল -->
+  <div id="pin-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-50 flex items-center justify-center px-4">
+    <div class="bg-slate-900 border border-emerald-800/60 rounded-3xl p-6 w-full max-w-xs text-center space-y-4 shadow-2xl">
+      <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-400/15 border border-amber-400/30 flex items-center justify-center text-amber-400">
+        <i class="fa-solid fa-key text-xl"></i>
+      </div>
+      <h3 class="text-lg font-bold text-white">এডমিন পিন কোড</h3>
+      <p class="text-xs text-slate-400">গোপন পিন দিন</p>
+      <input type="password" id="pin-input" placeholder="••••" class="w-full text-center text-xl tracking-widest bg-slate-950 border border-slate-700 rounded-xl py-2 text-white outline-none focus:border-amber-400" />
+      <p id="pin-err" class="hidden text-xs text-rose-400">ভুল পিন কোড!</p>
+      <div class="flex gap-2">
+        <button onclick="closePinModal()" class="flex-1 py-2 rounded-xl bg-slate-800 text-slate-300 text-xs font-bold">বাতিল</button>
+        <button onclick="verifyAdminPin()" class="flex-1 py-2 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold">প্রবেশ</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getFirestore, collection, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDEHRenO_8GxKpAtkJDGKhLHaeuW7o7IuU",
+      authDomain: "brothers-fashion-city.firebaseapp.com",
+      databaseURL: "https://brothers-fashion-city-default-rtdb.firebaseio.com",
+      projectId: "brothers-fashion-city",
+      storageBucket: "brothers-fashion-city.firebasestorage.app",
+      messagingSenderId: "558164604280",
+      appId: "1:558164604280:web:73d0c449e2c396025f848d",
+      measurementId: "G-JY9H1KBWWG"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+
+    const DEFAULT_FAVICON_SVG = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23022c22'/><path d='M20 70 L14 35 L38 50 L50 25 L62 50 L86 35 L80 70 Z' fill='%23fbbf24'/></svg>";
+
+    const DEFAULT_CONFIG = {
+      adminPin: "1234",
+      memoPrefix: "BFC2026-",
+      memoStartNum: 11340,
+      fbPageUrl: "https://www.facebook.com/bfcbd.shop",
+      companyName: "BrothersFC Gift Hub",
+      companyLogo: "",
+      faviconUrl: "",
+      unlockDelaySeconds: 5
+    };
+
+    const DEFAULT_PRIZE_SLABS = [
+      { id: "slab-1", minAmount: 1500, maxAmount: 2500, items: [{ name: "চাবির রিং", image: "" }, { name: "স্পেশাল পেন", image: "" }, { name: "পারফিউম মিনি", image: "" }] },
+      { id: "slab-2", minAmount: 2501, maxAmount: 4999, items: [{ name: "বডি স্প্রে", image: "" }, { name: "স্টাইলিশ মানিব্যাগ", image: "" }, { name: "সানগ্লাস", image: "" }] },
+      { id: "slab-3", minAmount: 5000, maxAmount: 999999, items: [{ name: "প্রিমিয়াম পারফিউম", image: "" }, { name: "ব্র্যান্ডেড টি-শার্ট", image: "" }, { name: "স্মার্ট ওয়াচ", image: "" }] }
+    ];
+
+    function normalizeTierItems(arr) {
+      if (!Array.isArray(arr)) return [];
+      return arr.map(item => typeof item === "string" ? { name: item, image: "" } : { name: item.name || "", image: item.image || "" });
+    }
+
+    function normalizePrizeSlabs(data) {
+      if (data && Array.isArray(data.slabs) && data.slabs.length > 0) {
+        return data.slabs.map((s, i) => ({
+          id: s.id || `slab-${i + 1}`,
+          minAmount: Number(s.minAmount) || 0,
+          maxAmount: (s.maxAmount === null || s.maxAmount === "" || s.maxAmount === undefined) ? 999999 : Number(s.maxAmount),
+          items: normalizeTierItems(s.items || [])
+        }));
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_PRIZE_SLABS));
+    }
+
+    let config = { ...DEFAULT_CONFIG };
+    let prizeSlabs = JSON.parse(JSON.stringify(DEFAULT_PRIZE_SLABS));
+    let coupons = {};
+    let activeCouponObj = null;
+    let footerTapCount = 0;
+    let countdownInterval = null;
+    let isCountingDown = false;
+
+    function isValidUrl(url) {
+      return typeof url === "string" && (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:image/"));
+    }
+
+    function applyCompanyBranding() {
+      const compName = (config.companyName || DEFAULT_CONFIG.companyName).trim();
+      const logoUrl = (config.companyLogo || "").trim();
+      const favUrl = (config.faviconUrl || "").trim() || logoUrl;
+
+      document.getElementById("page-title").innerText = `${compName} - কুপন পোর্টাল`;
+      document.getElementById("header-company-name").innerText = compName;
+      document.getElementById("welcome-company-name").innerText = compName;
+      document.querySelectorAll(".gate-brand-name").forEach(el => { el.innerText = compName; });
+
+      const headerDefaultIcon = document.getElementById("header-default-icon");
+      const headerCustomLogo = document.getElementById("header-custom-logo");
+      const faviconEl = document.getElementById("dynamic-favicon");
+
+      if (isValidUrl(logoUrl)) {
+        headerCustomLogo.src = logoUrl;
+        headerCustomLogo.classList.remove("hidden");
+        headerDefaultIcon.classList.add("hidden");
+      } else {
+        headerCustomLogo.src = "";
+        headerCustomLogo.classList.add("hidden");
+        headerDefaultIcon.classList.remove("hidden");
+      }
+
+      if (isValidUrl(favUrl)) {
+        faviconEl.href = favUrl;
+        faviconEl.type = favUrl.endsWith(".ico") ? "image/x-icon" : "image/png";
+      } else {
+        faviconEl.href = DEFAULT_FAVICON_SVG;
+        faviconEl.type = "image/svg+xml";
+      }
+
+      previewAdminLogoUrl(logoUrl);
+      previewAdminFaviconUrl(favUrl);
+    }
+
+    window.previewAdminLogoUrl = function(forcedUrl) {
+      const url = typeof forcedUrl === "string" ? forcedUrl : (document.getElementById("edit-company-logo-url").value || "").trim();
+      const img = document.getElementById("admin-logo-preview-img");
+      const icon = document.getElementById("admin-logo-placeholder-icon");
+      if (isValidUrl(url)) {
+        img.src = url;
+        img.classList.remove("hidden");
+        icon.classList.add("hidden");
+      } else {
+        img.src = "";
+        img.classList.add("hidden");
+        icon.classList.remove("hidden");
+      }
+    };
+
+    window.previewAdminFaviconUrl = function(forcedUrl) {
+      const rawFav = typeof forcedUrl === "string" ? forcedUrl : (document.getElementById("edit-favicon-url").value || "").trim();
+      const fallbackLogo = (document.getElementById("edit-company-logo-url").value || "").trim();
+      const url = rawFav || fallbackLogo;
+      const img = document.getElementById("admin-favicon-preview-img");
+      const icon = document.getElementById("admin-favicon-placeholder-icon");
+      if (isValidUrl(url)) {
+        img.src = url;
+        img.classList.remove("hidden");
+        icon.classList.add("hidden");
+      } else {
+        img.src = "";
+        img.classList.add("hidden");
+        icon.classList.remove("hidden");
+      }
+    };
+
+    onSnapshot(collection(db, "claimed_coupons"), (snapshot) => {
+      coupons = {};
+      snapshot.forEach((docSnap) => { coupons[docSnap.id] = docSnap.data(); });
+      renderLiveCouponsFeed();
+      if (!document.getElementById("admin-modal").classList.contains("hidden")) renderAdminList();
+    });
+
+    async function loadSettings() {
+      try {
+        const cfgDoc = await getDoc(doc(db, "settings", "config"));
+        if (cfgDoc.exists()) config = { ...DEFAULT_CONFIG, ...cfgDoc.data() };
+        const przDoc = await getDoc(doc(db, "settings", "prizes"));
+        if (przDoc.exists()) prizeSlabs = normalizePrizeSlabs(przDoc.data());
+      } catch (e) {
+        console.error("Settings load error:", e);
+      }
+      initUI();
+    }
+
+    window.checkFbGateStatus = function() {
+      const hasFollowed = localStorage.getItem("bfc_fb_followed") === "true";
+      const wasClicked = sessionStorage.getItem("bfc_fb_clicked") === "true";
+      const gate = document.getElementById("fb-follow-gate");
+      const linkEl = document.getElementById("fb-page-link");
+      const delaySec = Math.max(1, parseInt(config.unlockDelaySeconds, 10) || 5);
+      linkEl.href = config.fbPageUrl || "https://www.facebook.com/bfcbd.shop";
+      if (hasFollowed) return gate.classList.add("hidden");
+      gate.classList.remove("hidden");
+      if (wasClicked) {
+        document.getElementById("step1-badge").innerText = "পেজে যাওয়া হয়েছে ✓";
+        document.getElementById("step2-box").classList.remove("opacity-60");
+        startUnlockCountdown(delaySec);
+      } else {
+        document.getElementById("countdown-label").innerText = `ফলো করে ব্যাক করলে ${delaySec} সেকেন্ডে খুলবে`;
+      }
+    };
+
+    function startUnlockCountdown(seconds) {
+      if (isCountingDown) return;
+      isCountingDown = true;
+      if (countdownInterval) clearInterval(countdownInterval);
+      let remaining = seconds;
+      countdownInterval = setInterval(() => {
+        remaining--;
+        if (remaining > 0) {
+          document.getElementById("step2-timer").innerText = `${remaining} সেকেন্ড...`;
+          document.getElementById("countdown-label").innerText = `ওয়েবসাইট খুলছে ${remaining} সেকেন্ড পর...`;
+        } else {
+          clearInterval(countdownInterval);
+          isCountingDown = false;
+          localStorage.setItem("bfc_fb_followed", "true");
+          document.getElementById("fb-follow-gate").classList.add("hidden");
+          fireConfetti();
+        }
+      }, 1000);
+    }
+
+    window.handleFbClick = function(e) {
+      if (e) e.preventDefault();
+      sessionStorage.setItem("bfc_fb_clicked", "true");
+      document.getElementById("step2-box").classList.remove("opacity-60");
+      window.open(config.fbPageUrl || "https://www.facebook.com/bfcbd.shop", "_blank", "noopener,noreferrer");
+    };
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && localStorage.getItem("bfc_fb_followed") !== "true" && sessionStorage.getItem("bfc_fb_clicked") === "true") {
+        startUnlockCountdown(Math.max(1, parseInt(config.unlockDelaySeconds, 10) || 5));
+      }
+    });
+
+    function maskPhoneNumber(phone) {
+      const clean = (phone || "").replace(/\D/g, "");
+      return clean.length < 5 ? "***" : `${clean.slice(0, 3)}***${clean.slice(-2)}`;
+    }
+
+    function isStrictUppercase(str) { return !/[a-z]/.test(str); }
+
+    function pickPrizeByAmount(amount) {
+      const sorted = [...prizeSlabs].sort((a, b) => (Number(a.minAmount) || 0) - (Number(b.minAmount) || 0));
+      const matched = sorted.find(slab => amount >= (Number(slab.minAmount) || 0) && amount <= (Number(slab.maxAmount) || Infinity));
+      const pool = (matched?.items?.length ? matched.items : sorted[sorted.length - 1]?.items) || [];
+      if (!pool.length) return { name: "স্পেশাল গিফট", image: "" };
+      const chosen = pool[Math.floor(Math.random() * pool.length)];
+      return typeof chosen === "string" ? { name: chosen, image: "" } : { name: chosen.name || "স্পেশাল গিফট", image: chosen.image || "" };
+    }
+
+    function findPrizeImageByName(prizeName) {
+      const found = prizeSlabs.flatMap(s => s.items || []).find(p => p.name === prizeName && p.image);
+      return found ? found.image : "";
+    }
+
+    function matchesAutoHint(code) {
+      const prefix = config.memoPrefix || "BFC2026-";
+      const startNum = config.memoStartNum || 11340;
+      if (!code.startsWith(prefix)) return false;
+      const suffix = code.slice(prefix.length);
+      return /^\d+$/.test(suffix) && parseInt(suffix, 10) >= startNum;
+    }
+
+    window.renderAdminPrizeEditors = function() {
+      const container = document.getElementById("prize-slabs-container");
+      if (!container) return;
+      container.innerHTML = prizeSlabs.map((slab, sIdx) => {
+        const itemsHtml = (slab.items || []).map((item, idx) => `
+          <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-900/90 border border-slate-800 p-2.5 rounded-xl">
+            <div class="flex items-center gap-2 flex-1 min-w-0">
+              <div class="w-12 h-12 rounded-xl bg-slate-950 border border-amber-400/40 flex items-center justify-center overflow-hidden shrink-0">
+                ${isValidUrl(item.image) ? `<img src="${item.image}" class="w-full h-full object-contain p-1" />` : `<i class="fa-solid fa-image text-slate-500 text-sm"></i>`}
+              </div>
+              <div class="flex-1 space-y-1.5 min-w-0">
+                <input type="text" value="${(item.name || '').replace(/"/g, '&quot;')}" onchange="updatePrizeName(${sIdx}, ${idx}, this.value)" placeholder="গিফটের নাম লিখুন..." class="w-full bg-slate-950 border border-slate-700 focus:border-amber-400 rounded-lg px-2.5 py-1 text-xs text-white outline-none" />
+                <input type="url" value="${(item.image || '').replace(/"/g, '&quot;')}" onchange="updatePrizeImageUrl(${sIdx}, ${idx}, this.value)" placeholder="ছবির লিংক (https://...jpg/png)" class="w-full bg-slate-950 border border-slate-700 focus:border-emerald-400 rounded-lg px-2.5 py-1 text-[11px] text-emerald-300 outline-none" />
+              </div>
+            </div>
+            <button type="button" onclick="removePrizeRow(${sIdx}, ${idx})" class="w-8 h-8 rounded-lg bg-rose-500/15 hover:bg-rose-500/30 text-rose-400 flex items-center justify-center shrink-0 self-end sm:self-center">
+              <i class="fa-solid fa-trash text-xs"></i>
+            </button>
+          </div>
+        `).join("");
+
+        return `
+          <div class="bg-slate-950/85 border border-emerald-800/50 rounded-2xl p-3.5 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 text-xs">
+                <span class="px-2 py-0.5 rounded-md bg-amber-400/15 text-amber-300 font-bold">#${sIdx + 1}</span>
+                <input type="number" min="0" value="${slab.minAmount ?? 0}" onchange="updateSlabRange(${sIdx}, 'minAmount', this.value)" class="w-20 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-emerald-300" />
+                <span>-</span>
+                <input type="number" min="0" value="${slab.maxAmount ?? 999999}" onchange="updateSlabRange(${sIdx}, 'maxAmount', this.value)" class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs font-bold text-amber-300" />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="addPrizeRow(${sIdx})" class="px-2.5 py-1 rounded-lg bg-emerald-600/30 text-emerald-300 text-[11px] font-bold"><i class="fa-solid fa-plus mr-1"></i> নতুন গিফট</button>
+                <button type="button" onclick="removePrizeSlab(${sIdx})" class="px-2 py-1 rounded-lg bg-rose-500/15 text-rose-400 text-[11px] font-bold"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            </div>
+            <div class="space-y-2">${itemsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    };
+
+    window.addPrizeSlab = () => {
+      const last = prizeSlabs[prizeSlabs.length - 1];
+      const nextMin = last ? (Number(last.maxAmount) || 0) + 1 : 1500;
+      prizeSlabs.push({ id: "slab-" + Date.now(), minAmount: nextMin, maxAmount: nextMin + 2000, items: [{ name: "", image: "" }] });
+      renderAdminPrizeEditors();
+    };
+    window.removePrizeSlab = (sIdx) => { prizeSlabs.splice(sIdx, 1); renderAdminPrizeEditors(); };
+    window.updateSlabRange = (sIdx, field, val) => { if (prizeSlabs[sIdx]) prizeSlabs[sIdx][field] = Number(val) || 0; };
+    window.addPrizeRow = (sIdx) => { prizeSlabs[sIdx]?.items.push({ name: "", image: "" }); renderAdminPrizeEditors(); };
+    window.removePrizeRow = (sIdx, idx) => { prizeSlabs[sIdx]?.items.splice(idx, 1); renderAdminPrizeEditors(); };
+    window.updatePrizeName = (sIdx, idx, val) => { if (prizeSlabs[sIdx]?.items[idx]) prizeSlabs[sIdx].items[idx].name = val.trim(); };
+    window.updatePrizeImageUrl = (sIdx, idx, val) => {
+      if (prizeSlabs[sIdx]?.items[idx]) {
+        prizeSlabs[sIdx].items[idx].image = val.trim();
+        renderAdminPrizeEditors();
+      }
+    };
+
+    function initUI() {
+      document.getElementById("edit-company-name").value = config.companyName || DEFAULT_CONFIG.companyName;
+      document.getElementById("edit-company-logo-url").value = config.companyLogo || "";
+      document.getElementById("edit-favicon-url").value = config.faviconUrl || "";
+      document.getElementById("edit-fb-url").value = config.fbPageUrl || DEFAULT_CONFIG.fbPageUrl;
+      document.getElementById("edit-unlock-seconds").value = config.unlockDelaySeconds || DEFAULT_CONFIG.unlockDelaySeconds;
+      applyCompanyBranding();
+      checkFbGateStatus();
+      renderAdminPrizeEditors();
+      renderLiveCouponsFeed();
+    }
+
+    window.switchView = function(viewName) {
+      const isHome = viewName === 'home';
+      document.getElementById("view-home").classList.toggle("hidden", !isHome);
+      document.getElementById("view-portal").classList.toggle("hidden", isHome);
+      document.getElementById("nav-home-btn").className = isHome
+        ? "px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition"
+        : "px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-700/50 text-xs font-bold text-emerald-300 flex items-center gap-1.5 transition";
+      document.getElementById("nav-portal-btn").className = !isHome
+        ? "px-3 py-1.5 rounded-xl bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition"
+        : "px-3 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-emerald-700/50 text-xs font-bold text-emerald-300 flex items-center gap-1.5 transition";
+      if (isHome) renderLiveCouponsFeed();
+    };
+
+    function renderLiveCouponsFeed() {
+      const container = document.getElementById("live-coupons-container");
+      const list = Object.values(coupons).filter(c => c.used).reverse();
+      if (!list.length) {
+        container.innerHTML = `<div class="text-center py-8 px-4 bg-slate-950/60 rounded-2xl border border-slate-800/80"><p class="text-xs text-slate-300">এখনো কোনো কুপন ভাঙানো হয়নি।</p></div>`;
+        return;
+      }
+      container.innerHTML = list.map(c => {
+        const imgSrc = isValidUrl(c.prizeImage) ? c.prizeImage : findPrizeImageByName(c.prize);
+        return `
+          <div class="p-3.5 rounded-2xl bg-slate-950 border border-emerald-800/40 flex items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-bold text-amber-400 text-sm">#${c.couponNo}</span>
+                <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold">গিফট অর্জিত</span>
+              </div>
+              <p class="text-slate-300 mt-1">${maskPhoneNumber(c.phone)} • কেনাকাটা: <span class="text-amber-300 font-bold">৳${c.amount}</span></p>
+              <p class="text-slate-500 text-[10px] mt-0.5">${c.claimedAt || c.date || ''}</p>
+            </div>
+            <div class="flex items-center gap-2.5 text-right">
+              <div><span class="text-[10px] text-slate-400 block">উপহার:</span><span class="font-bold text-emerald-400 text-sm">${c.prize}</span></div>
+              ${imgSrc ? `<img src="${imgSrc}" alt="${c.prize}" class="w-11 h-11 rounded-xl object-contain bg-slate-900 border border-amber-400/40 p-1" />` : ''}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.checkCouponPrize = async function() {
+      const rawCode = document.getElementById("cust-coupon-input").value.trim();
+      const phone = document.getElementById("cust-phone-input").value.trim();
+      const amount = parseFloat(document.getElementById("cust-amount-input").value.trim());
+      const alertBox = document.getElementById("cust-alert");
+      alertBox.classList.add("hidden");
+
+      if (!rawCode || !isStrictUppercase(rawCode)) {
+        alertBox.innerHTML = "❌ কুপন নম্বর সম্পূর্ণ <strong>বড় হাতের অক্ষরে</strong> লিখুন।";
+        return alertBox.classList.remove("hidden");
+      }
+      const cleanPhone = phone.replace(/\D/g, "");
+      if (cleanPhone.length < 11) {
+        alertBox.innerText = "⚠️ সঠিক ১১ সংখ্যার মোবাইল নাম্বার দিন।";
+        return alertBox.classList.remove("hidden");
+      }
+      if (isNaN(amount) || amount <= 0) {
+        alertBox.innerText = "⚠️ কেনাকাটার সঠিক টাকার পরিমাণ দিন।";
+        return alertBox.classList.remove("hidden");
+      }
+
+      let cObj = coupons[rawCode] || null;
+      if (!cObj && matchesAutoHint(rawCode)) {
+        const picked = pickPrizeByAmount(amount);
+        cObj = { couponNo: rawCode, phone: cleanPhone, amount, prize: picked.name, prizeImage: picked.image || "", used: false, date: new Date().toLocaleDateString("bn-BD") };
+        await setDoc(doc(db, "claimed_coupons", rawCode), cObj, { merge: true });
+      }
+      if (!cObj) {
+        alertBox.innerText = "❌ এই কুপন নম্বরটি সঠিক নয় বা সিস্টেমের আওতাভুক্ত নয়।";
+        return alertBox.classList.remove("hidden");
+      }
+      if (cObj.used) {
+        alertBox.innerHTML = `⚠️ এই কুপন নম্বরটি (<strong>#${rawCode}</strong>) ইতিমধ্যে ব্যবহৃত হয়েছে!`;
+        return alertBox.classList.remove("hidden");
+      }
+
+      activeCouponObj = { id: rawCode, ...cObj, prizeImage: cObj.prizeImage || findPrizeImageByName(cObj.prize), phone: cleanPhone, amount };
+      document.getElementById("coupon-input-stage").classList.add("hidden");
+      document.getElementById("stage-coupon-no").innerText = "#" + rawCode;
+      document.getElementById("stage-cust-phone").innerText = cleanPhone;
+      document.getElementById("stage-cust-amount").innerText = "৳" + amount;
+      document.getElementById("box-title-text").innerHTML = amount < 1500
+        ? `<span class="text-rose-400">আপনার কেনাকাটা ৳${amount} — আপনি গিফটের আওতাভুক্ত নন!</span>`
+        : "আপনার কুপনে স্পেশাল গিফট রয়েছে!";
+      document.getElementById("box-btn-label").innerText = amount < 1500 ? "আওতাভুক্ত না ❌" : "বক্সটি খুলতে টাচ করুন 👆";
+      document.getElementById("gift-tap-stage").classList.remove("hidden");
+    };
+
+    window.revealCouponGift = async function() {
+      if (!activeCouponObj) return;
+      if (activeCouponObj.amount < 1500) return alert("১৫০০ টাকার নিচে কেনাকাটায় গিফট প্রযোজ্য নয়।");
+
+      const payload = {
+        couponNo: activeCouponObj.id,
+        phone: activeCouponObj.phone,
+        amount: activeCouponObj.amount,
+        prize: activeCouponObj.prize,
+        prizeImage: isValidUrl(activeCouponObj.prizeImage) ? activeCouponObj.prizeImage : "",
+        used: true,
+        claimedAt: new Date().toLocaleString("bn-BD")
+      };
+
+      document.getElementById("gift-tap-stage").classList.add("hidden");
+      document.getElementById("res-coupon-no").innerText = "#" + payload.couponNo;
+      document.getElementById("res-cust-phone").innerText = payload.phone;
+      document.getElementById("res-cust-amount").innerText = "৳" + payload.amount;
+      document.getElementById("res-prize-name").innerText = payload.prize;
+
+      const imgSrc = payload.prizeImage || findPrizeImageByName(payload.prize);
+      if (imgSrc) {
+        document.getElementById("res-prize-img").src = imgSrc;
+        document.getElementById("res-prize-img-wrapper").classList.remove("hidden");
+        document.getElementById("res-prize-fallback-icon").classList.add("hidden");
+      }
+      document.getElementById("gift-result-stage").classList.remove("hidden");
+      fireConfetti();
+
+      try {
+        await setDoc(doc(db, "claimed_coupons", payload.couponNo), payload, { merge: true });
+      } catch (err) {
+        console.error("Firebase save error:", err);
+        alert("কুপন সেভ করতে সমস্যা হয়েছে: " + err.message);
+      }
+    };
+
+    window.secretFooterClick = () => { if (++footerTapCount >= 5) { footerTapCount = 0; openPinModal(); } };
+    window.openPinModal = () => { document.getElementById("pin-err").classList.add("hidden"); document.getElementById("pin-input").value = ""; document.getElementById("pin-modal").classList.remove("hidden"); };
+    window.closePinModal = () => document.getElementById("pin-modal").classList.add("hidden");
+    window.verifyAdminPin = () => {
+      if (document.getElementById("pin-input").value.trim() === config.adminPin) { closePinModal(); openAdminPanel(); }
+      else document.getElementById("pin-err").classList.remove("hidden");
+    };
+
+    function openAdminPanel() {
+      document.getElementById("admin-modal").classList.remove("hidden");
+      initUI();
+      renderAdminList();
+    }
+    window.closeAdminPanel = () => document.getElementById("admin-modal").classList.add("hidden");
+
+    window.switchAdminTab = function(tab) {
+      const isList = tab === 'list';
+      document.getElementById("adm-panel-list").classList.toggle("hidden", !isList);
+      document.getElementById("adm-panel-prizes").classList.toggle("hidden", isList);
+      document.getElementById("adm-tab-list").className = isList ? "flex-1 py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950" : "flex-1 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800";
+      document.getElementById("adm-tab-prizes").className = !isList ? "flex-1 py-2 rounded-xl text-xs font-bold bg-amber-400 text-slate-950" : "flex-1 py-2 rounded-xl text-xs font-bold text-slate-300 hover:bg-slate-800";
+      if (isList) renderAdminList(); else renderAdminPrizeEditors();
+    };
+
+    window.renderAdminList = function() {
+      const container = document.getElementById("admin-list-container");
+      const query = (document.getElementById("search-admin-list").value || "").toLowerCase();
+      const claimed = Object.values(coupons).filter(c => c.used).reverse().filter(c =>
+        (c.couponNo || "").toLowerCase().includes(query) || (c.phone || "").toLowerCase().includes(query)
+      );
+      const totalAmt = claimed.reduce((sum, c) => sum + (parseFloat(c.amount) || 0), 0);
+      document.getElementById("admin-stat-claimed").innerText = claimed.length;
+      document.getElementById("admin-stat-total").innerText = "৳" + totalAmt;
+      container.innerHTML = claimed.length ? claimed.map(c => `
+        <div class="p-3 rounded-2xl bg-slate-950 border border-emerald-500/30 flex items-center justify-between gap-2 text-xs">
+          <div>
+            <span class="font-bold text-amber-400">#${c.couponNo}</span>
+            <p class="text-slate-300 mt-0.5">${c.phone} • <span class="text-amber-300 font-bold">৳${c.amount}</span></p>
+          </div>
+          <div class="text-right"><span class="font-bold text-emerald-400">${c.prize}</span></div>
+        </div>
+      `).join("") : `<p class="text-xs text-slate-500 text-center py-6">এখনো কোনো কুপন ভাঙানো হয়নি।</p>`;
+    };
+
+    window.saveAdminPrizes = async function() {
+      const saveBtn = document.getElementById("save-settings-btn");
+      const origHtml = saveBtn.innerHTML;
+      saveBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> সেভ হচ্ছে...`;
+      saveBtn.disabled = true;
+
+      try {
+        config.companyName = document.getElementById("edit-company-name").value.trim() || DEFAULT_CONFIG.companyName;
+        config.companyLogo = document.getElementById("edit-company-logo-url").value.trim();
+        config.faviconUrl = document.getElementById("edit-favicon-url").value.trim();
+        const fbUrl = document.getElementById("edit-fb-url").value.trim();
+        if (fbUrl) config.fbPageUrl = fbUrl;
+        const secVal = parseInt(document.getElementById("edit-unlock-seconds").value, 10);
+        config.unlockDelaySeconds = (!isNaN(secVal) && secVal >= 1 && secVal <= 120) ? secVal : DEFAULT_CONFIG.unlockDelaySeconds;
+
+        const cleanSlabs = prizeSlabs.map((slab, i) => ({
+          id: slab.id || `slab-${i + 1}`,
+          minAmount: Number(slab.minAmount) || 0,
+          maxAmount: (slab.maxAmount === null || slab.maxAmount === undefined || Number(slab.maxAmount) <= 0) ? 999999 : Number(slab.maxAmount),
+          items: (slab.items || [])
+            .filter(item => item.name && item.name.trim() !== "")
+            .map(item => ({
+              name: item.name.trim(),
+              image: (item.image || "").trim()
+            }))
+        }));
+
+        await setDoc(doc(db, "settings", "config"), config, { merge: true });
+        await setDoc(doc(db, "settings", "prizes"), { slabs: cleanSlabs }, { merge: true });
+
+        prizeSlabs = cleanSlabs;
+        applyCompanyBranding();
+        renderAdminPrizeEditors();
+        alert("সব লিংক ও সেটিংস সফলভাবে ক্লাউডে সেভ হয়েছে!");
+      } catch (e) {
+        console.error("Save error:", e);
+        alert("সেভ করতে সমস্যা হয়েছে: " + e.message);
+      } finally {
+        saveBtn.innerHTML = origHtml;
+        saveBtn.disabled = false;
+      }
+    };
+
+    function fireConfetti() {
+      const canvas = document.getElementById("confetti-canvas");
+      const ctx = canvas.getContext("2d");
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ["#fbbf24", "#34d399", "#f43f5e", "#38bdf8", "#a78bfa"];
+      const particles = Array.from({ length: 120 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        r: Math.random() * 6 + 4,
+        c: colors[Math.floor(Math.random() * colors.length)],
+        v: Math.random() * 4 + 2.5
+      }));
+      let count = 0;
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => { ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.r, p.r * 0.6); p.y += p.v; });
+        if (++count < 180) requestAnimationFrame(render);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      render();
+    }
+
+    loadSettings();
+  </script>
+</body>
+</html>
